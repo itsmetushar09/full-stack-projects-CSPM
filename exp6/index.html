@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Strength Checker</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
+    <style>
+        /* 2. Add the CSS Styling */
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; display: flex; justify-content: center; padding-top: 50px; background-color: #f4f7f6; }
+        .container { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 350px; }
+        h2 { margin-bottom: 20px; font-size: 1.2rem; color: #333; }
+        
+        input { width: 100%; padding: 12px; margin-bottom: 15px; border: 2px solid #ddd; border-radius: 6px; box-sizing: border-box; outline: none; transition: border-color 0.3s; }
+        input:focus { border-color: #4facfe; }
+
+        .meter-bg { background: #e0e0e0; height: 8px; border-radius: 4px; margin-bottom: 10px; overflow: hidden; }
+        #meter-fill { height: 100%; width: 0%; transition: width 0.4s ease, background-color 0.4s; }
+
+        .strength-text { font-size: 0.9rem; font-weight: bold; margin-bottom: 15px; }
+        
+        .checklist { list-style: none; padding: 0; margin: 0; }
+        .checklist li { font-size: 0.85rem; color: #888; margin-bottom: 5px; transition: 0.3s; }
+        .checklist li.valid { color: #2ecc71; font-weight: bold; }
+        .checklist li.valid::before { content: "✓ "; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Set Your Password</h2>
+    <input type="password" id="password" placeholder="Enter password...">
+    
+    <div class="meter-bg">
+        <div id="meter-fill"></div>
+    </div>
+    
+    <div class="strength-text">Strength: <span id="status">None</span></div>
+
+    <ul class="checklist">
+        <li id="len">8+ Characters</li>
+        <li id="cap">Uppercase Letter</li>
+        <li id="num">A Number</li>
+        <li id="spc">Special Character (@, #, $, etc.)</li>
+    </ul>
+</div>
+
+<script>
+$(document).ready(function() {
+    
+    $('#password').on('keyup', function() {
+        const val = $(this).val();
+        let score = 0;
+
+        
+        if (val.length >= 8) { $('#len').addClass('valid'); score++; } else { $('#len').removeClass('valid'); }
+        if (/[A-Z]/.test(val)) { $('#cap').addClass('valid'); score++; } else { $('#cap').removeClass('valid'); }
+        if (/[0-9]/.test(val)) { $('#num').addClass('valid'); score++; } else { $('#num').removeClass('valid'); }
+        if (/[^A-Za-z0-9]/.test(val)) { $('#spc').addClass('valid'); score++; } else { $('#spc').removeClass('valid'); }
+
+        
+        let meter = $('#meter-fill');
+        let status = $('#status');
+        let width = (score / 4) * 100;
+
+        meter.css('width', width + '%');
+
+        if (val.length === 0) {
+            status.text('None').css('color', '#888');
+            meter.css('background-color', '#ddd');
+        } else if (score <= 1) {
+            status.text('Very Weak').css('color', '#ff4d4d');
+            meter.css('background-color', '#ff4d4d');
+        } else if (score === 2) {
+            status.text('Medium').css('color', '#ffa500');
+            meter.css('background-color', '#ffa500');
+        } else if (score === 3) {
+            status.text('Strong').css('color', '#2ecc71');
+            meter.css('background-color', '#2ecc71');
+        } else {
+            status.text('Excellent!').css('color', '#00b894');
+            meter.css('background-color', '#00b894');
+        }
+    });
+});
+</script>
+
+</body>
+</html>

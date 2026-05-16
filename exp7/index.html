@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Basic Star Rating</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        
+        .star {
+            font-size: 40px;
+            color: gray;
+            cursor: pointer;
+        }
+        
+        .gold {
+            color: gold;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Rate Us:</h2>
+    <div id="rating-container">
+        <span class="star" data-val="1">★</span>
+        <span class="star" data-val="2">★</span>
+        <span class="star" data-val="3">★</span>
+        <span class="star" data-val="4">★</span>
+        <span class="star" data-val="5">★</span>
+    </div>
+    
+    <p>Current Rating: <span id="rating-num">0</span></p>
+    <button id="reset">Reset</button>
+
+    <script>
+    $(document).ready(function() {
+        var clickedValue = 0;
+
+        
+        $('.star').on('mouseenter', function() {
+            var currentVal = $(this).data('val');
+            highlightStars(currentVal);
+        });
+
+        
+        $('.star').on('mouseleave', function() {
+            highlightStars(clickedValue);
+        });
+
+        
+        $('.star').on('click', function() {
+            clickedValue = $(this).data('val');
+            $('#rating-num').text(clickedValue);
+        });
+
+        
+        $('#reset').on('click', function() {
+            clickedValue = 0;
+            highlightStars(0);
+            $('#rating-num').text(0);
+        });
+
+        
+        function highlightStars(num) {
+            $('.star').each(function() {
+                if ($(this).data('val') <= num) {
+                    $(this).addClass('gold');
+                } else {
+                    $(this).removeClass('gold');
+                }
+            });
+        }
+    });
+    </script>
+
+</body>
+</html>

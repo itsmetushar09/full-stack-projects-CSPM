@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple CMS Builder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>Drag & Drop CMS Builder</h2>
+
+<div class="container">
+  
+  
+  <div class="sidebar">
+    <h3>Widgets</h3>
+    <div draggable="true" class="widget" data-type="text">Text</div>
+    <div draggable="true" class="widget" data-type="image">Image</div>
+    <div draggable="true" class="widget" data-type="button">Button</div>
+    <div draggable="true" class="widget" data-type="video">Video</div>
+    <div draggable="true" class="widget" data-type="form">Form</div>
+  </div>
+
+ 
+  <div class="canvas" id="canvas">
+    <p>Drop elements here</p>
+  </div>
+
+</div>
+
+
+<div class="controls">
+  <button onclick="savePage()">Save</button>
+  <button onclick="loadPage()">Load</button>
+  
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

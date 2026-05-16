@@ -1,0 +1,133 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #6d7cef;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+
+.chat-container {
+    width: 400px;
+    height: 600px;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+
+.chat-header {
+    background-color: #f60404;
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+}
+
+.header-status-dot {
+    height: 10px;
+    width: 10px;
+    background-color: #2ecc71;
+    border-radius: 50%;
+    margin-right: 10px;
+    border: 1.5px solid white;
+}
+
+
+.chat-messages {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    background-color: #f5a657; 
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+
+.message-wrapper {
+    display: flex;
+    width: 100%;
+}
+
+.message-bubble {
+    max-width: 75%;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    position: relative;
+    line-height: 1.4;
+    box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+}
+
+.message-sent {
+    justify-content: flex-end;
+}
+
+.message-sent .message-bubble {
+    background-color: #dcf8c6;
+    border-top-right-radius: 0;
+}
+
+.message-received {
+    justify-content: flex-start;
+}
+
+.message-received .message-bubble {
+    background-color: #fb9c9c;
+    border-top-left-radius: 0;
+}
+
+
+
+
+.chat-input-area {
+    padding: 10px 15px;
+    background-color: #f0f0f0;
+    display: flex;
+    align-items: center;
+}
+
+#messageInput {
+    flex: 1;
+    padding: 10px 15px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    outline: none;
+}
+
+#sendBtn {
+    background-color: #075e54;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-left: 10px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.1s;
+}
+
+#sendBtn:active {
+    transform: scale(0.9);
+}
+
+#sendBtn svg {
+    width: 18px;
+    height: 18px;
+    fill: rgb(238, 255, 0);
+}

@@ -1,0 +1,14 @@
+body {
+  font-family: Arial;
+  margin: 20px;
+}
+
+#products div, #cart div {
+  border: 1px solid #ccc;
+  padding: 10px;
+  margin: 5px;
+}
+
+button {
+  margin-top: 5px;
+}

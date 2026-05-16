@@ -1,0 +1,40 @@
+body {
+  font-family: Arial;
+  margin: 20px;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 20px;
+}
+
+/* Sidebar */
+.sidebar {
+  background: #f4f4f4;
+  padding: 10px;
+}
+
+.widget {
+  background: #ddd;
+  padding: 10px;
+  margin: 5px 0;
+  cursor: grab;
+}
+
+/* Canvas */
+.canvas {
+  min-height: 400px;
+  border: 2px dashed #aaa;
+  padding: 10px;
+}
+
+/* Controls */
+.controls {
+  margin-top: 20px;
+}
+
+button {
+  padding: 10px;
+  margin-right: 10px;
+}
